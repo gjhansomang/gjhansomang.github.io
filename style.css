@@ -75,8 +75,8 @@ nav a:hover { border-color: var(--peach); }
 .tile svg { width: 2.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tile:hover { background: var(--violet); }
 
-/* 성경필사와 오늘의 감사로 가는 띠 */
-.daily { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3rem; padding: 2.8rem var(--edge); background: #f3f1fa; }
+/* 성경 통독, 성경필사, 오늘의 감사로 가는 띠 */
+.daily { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 3rem; padding: 2.8rem var(--edge); background: #f3f1fa; }
 .daily h2 { margin-bottom: .3rem; font-size: 1.8rem; }
 .daily .button { margin-top: 1.1rem; }
 
@@ -132,8 +132,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .button:hover { background: var(--night); }
 footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--night); color: #fff; }
 
-/* 메뉴가 한 줄에 다 들어가지 않는 화면에서는 성경필사와 오늘의 감사를 아래 띠로만 들어갑니다. */
-@media (max-width: 1160px) { .top .wide { display: none; } }
+/* 메뉴가 한 줄에 다 들어가지 않는 화면에서는 성경 통독과 성경필사, 오늘의 감사를 아래 띠로만 들어갑니다. */
+@media (max-width: 1200px) { .top .wide { display: none; } }
 @media (max-width: 860px) {
   .top { flex-direction: column; align-items: stretch; gap: .5rem; padding-top: 1.1rem; }
   .logo img { width: 10.5rem; }

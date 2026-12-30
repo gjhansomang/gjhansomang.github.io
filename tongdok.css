@@ -1,0 +1,23 @@
+/* 성경 통독 화면. 나머지 모양은 pilsa.css를 같이 씁니다. */
+.today { display: block; }
+.today .main-button { margin-top: 1rem; }
+.today .done { background: #fff; color: var(--violet); box-shadow: inset 0 0 0 2px var(--violet); }
+.pilsa h3 { margin: 1.6rem 0 0; padding: .5rem .8rem; background: #f3f1fa; font-size: 1rem; }
+.plan { border-top: 2px solid var(--ink); }
+.plan li { border-bottom: 1px solid var(--line); }
+.plan label { display: grid; grid-template-columns: 1.7rem 5.6rem 1fr auto; align-items: center; gap: .2rem .9rem; padding: .9rem .8rem; cursor: pointer; }
+.plan label:hover { background: #faf9fd; }
+.plan input { width: 1.6rem; height: 1.6rem; accent-color: var(--violet); cursor: pointer; }
+.plan input:focus-visible { outline: 3px solid var(--peach); outline-offset: 2px; }
+.plan strong { font-size: 1.15rem; }
+.plan em { display: block; color: var(--violet); font-size: .95rem; font-style: normal; font-weight: 700; }
+.plan .now { background: #fff1ea; }
+.plan .checked strong { color: #6d5bc4; }
+.turns { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.chapters.months { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); margin-top: 0; }
+
+@media (max-width: 480px) {
+  .plan label { grid-template-columns: 1.7rem 1fr auto; padding: .8rem .4rem; }
+  .plan input { grid-row: 1 / 3; }
+  .plan .when { grid-column: 2 / -1; line-height: 1.4; }
+}
