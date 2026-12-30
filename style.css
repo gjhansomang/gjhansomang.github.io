@@ -75,6 +75,11 @@ nav a:hover { border-color: var(--peach); }
 .tile svg { width: 2.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tile:hover { background: var(--violet); }
 
+/* 성경필사로 가는 띠 */
+.pilsa-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; padding: 2.4rem var(--edge); background: #f3f1fa; }
+.pilsa-band h2 { margin-bottom: .3rem; font-size: 1.8rem; }
+.pilsa-band .button { margin-top: 0; }
+
 /* 본문 */
 section:not(.slider) { max-width: 79rem; margin: 0 auto; padding: 7rem 1.5rem; }
 h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.25; letter-spacing: -.035em; margin-bottom: 2rem; }
@@ -132,6 +137,7 @@ footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--night); c
   .logo img { width: 10.5rem; }
   /* 컴퓨터 화면처럼 메뉴를 한 줄로. 글씨는 화면 너비에 맞춰 작아집니다. */
   nav { justify-content: space-between; gap: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .top .wide { display: none; } /* 휴대폰에서는 바로 아래 성경필사 띠로 들어갑니다. */
   nav a { font-size: clamp(10.5px, 3.4vw, 17px); padding: .6rem 0; }
   .slider { height: 38rem; }
   .slide { justify-content: flex-start; padding-top: 9.5rem; }

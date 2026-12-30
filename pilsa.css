@@ -1,0 +1,69 @@
+/* 성경필사 화면. 색과 글씨는 style.css를 따릅니다. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem max(1.2rem, calc((100% - 56rem) / 2)); background: linear-gradient(100deg, var(--night), #4a2fae); }
+.bar .logo img { width: 9.5rem; }
+.bar nav { gap: 1.4rem; }
+.bar nav a { font-size: 1rem; }
+.pilsa { flex: 1; width: 100%; max-width: 58.4rem; margin: 0 auto; padding: 3rem 1.2rem 4rem; }
+.pilsa h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.3; letter-spacing: -.035em; }
+.pilsa h1:focus { outline: none; }
+.pilsa h2 { font-size: 1.4rem; letter-spacing: -.02em; margin: 2.8rem 0 1rem; }
+.lead { margin-top: .6rem; }
+.soft { color: var(--soft); }
+.pilsa button, .main-button { font: inherit; cursor: pointer; }
+.main-button { display: inline-block; padding: .85rem 1.7rem; border: 0; background: var(--violet); color: #fff; font-weight: 700; text-decoration: none; }
+.main-button:hover { background: var(--night); }
+.text-button { padding: .5rem 0; border: 0; background: none; color: var(--violet); text-decoration: underline; }
+.back { display: inline-block; margin-bottom: .8rem; padding: .3rem 0; }
+
+.resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding: 1.5rem; background: #f3f1fa; }
+.resume strong { display: block; font-size: 1.3rem; }
+
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .6rem; }
+.books a { display: grid; padding: .8rem 1rem; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.books a:hover, .chapters a:hover { border-color: var(--violet); }
+.books strong { font-size: 1.1rem; }
+.books span { color: var(--soft); font-size: .95rem; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); gap: .5rem; margin-top: 2rem; }
+.chapters a { display: grid; place-content: center; justify-items: center; min-height: 4.4rem; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.chapters small { font-size: .85rem; font-weight: 500; }
+.chapters .part { background: #f3f1fa; border-color: #c9c1ea; }
+.chapters .done { background: var(--violet); border-color: var(--violet); color: #fff; }
+
+.psalm-title { margin-top: .4rem; color: var(--soft); }
+.meter { height: 6px; margin: 1.2rem 0 .4rem; background: var(--line); }
+.meter div { height: 100%; background: var(--violet); }
+.desk { margin-top: 1.5rem; scroll-margin-top: .8rem; }
+.verse { font-size: clamp(1.3rem, 4.6vw, 1.6rem); font-weight: 500; line-height: 1.8; }
+.verse b { margin-right: .5rem; color: var(--violet); font-size: .8em; }
+.verse .ok { color: #6d5bc4; }
+.verse .bad { background: #ffd9c7; color: #8a1c00; text-decoration: underline 3px #c93a10; text-underline-offset: .25em; }
+.desk textarea { display: block; width: 100%; min-height: 8.5rem; margin-top: 1rem; padding: 1rem; border: 2px solid var(--violet); border-radius: 0; background: #fff; color: var(--ink); font: 400 clamp(1.2rem, 4.2vw, 1.4rem)/1.7 "Gothic A1", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; resize: vertical; }
+.desk textarea:focus { outline: 3px solid var(--peach); outline-offset: 1px; }
+.hint { min-height: 1.75em; margin: .6rem 0; }
+.hint.warn { color: #8a1c00; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+
+.finished { margin-top: 1.5rem; padding: 1.8rem 1.5rem; background: linear-gradient(100deg, var(--night), #4a2fae); color: #fff; }
+.finished strong { display: block; font-size: 1.5rem; line-height: 1.4; }
+.finished .main-button { margin-top: 1.1rem; background: var(--peach); color: var(--night); }
+.written { list-style: none; }
+.written li { display: grid; grid-template-columns: 3rem 1fr auto; gap: .3rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.written b { color: var(--violet); }
+.mine { border-top: 2px solid var(--ink); }
+.mine li { border-bottom: 1px solid var(--line); }
+.mine a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 1rem 0; color: var(--ink); text-decoration: none; }
+.mine strong { font-size: 1.15rem; }
+.keep { margin-top: 3rem; padding: 1.5rem; background: #f3f1fa; }
+.keep h2 { margin: 0 0 .5rem; }
+.keep .actions { margin-top: 1rem; }
+
+.note { padding: 1.5rem 1.2rem; text-align: center; color: var(--soft); font-size: .95rem; }
+.note .alert { color: #8a1c00; font-weight: 700; }
+
+@media (max-width: 480px) {
+  .bar .logo img { width: 7.6rem; }
+  .bar nav { gap: .9rem; }
+  .pilsa { padding-top: 1.8rem; }
+  .written li { grid-template-columns: 2.6rem 1fr auto; }
+}
