@@ -46,8 +46,10 @@ function read(key) {
 function write(key, value) {
   const record = clean(value);
   try {
-    if (record.items.length) localStorage.setItem(PREFIX + key, JSON.stringify(record));
+    const text = record.items.length ? JSON.stringify(record) : null;
+    if (text) localStorage.setItem(PREFIX + key, text);
     else localStorage.removeItem(PREFIX + key);
+    if (localStorage.getItem(PREFIX + key) !== text) throw new Error("저장되지 않음");
     memory.delete(key);
     return true;
   } catch {
@@ -77,6 +79,14 @@ function showDay(key) {
   const list = el("ol", "thanks");
   const status = el("p", "hint");
   status.setAttribute("role", "status");
+  const saved = el("p");
+  saved.setAttribute("role", "status");
+  const bar = el("div", "save-bar still");
+  // 저장이 막혀 있으면 바로 알리고, 아니면 앞의 안내를 지웁니다.
+  const tell = (kept, message = "") => {
+    bar.classList.toggle("failed", !kept);
+    saved.textContent = kept ? message : "저장하지 못했습니다. 크롬이나 사파리에서 열어 주세요.";
+  };
   const inputs = () => [...list.querySelectorAll("textarea")];
   const save = () => write(key, { items: inputs().map((i) => i.value), at: Date.now() });
   const fit = (input) => { input.style.height = "auto"; input.style.height = `${input.scrollHeight + 4}px`; };
@@ -95,7 +105,7 @@ function showDay(key) {
       if (enter) input.value = input.value.replace(/\n/g, "");
       fit(input);
       status.textContent = "";
-      save();
+      tell(save());
       if (enter && input.value.trim()) (inputs()[number] || add()).focus();
     };
     list.append(el("li", "", el("b", "", String(number)), input));
@@ -106,14 +116,13 @@ function showDay(key) {
   for (let i = 0; i < Math.max(3, items.length); i++) add(items[i]);
   const done = button("main-button", "저장하기", () => {
     if (!inputs().some((i) => i.value.trim()) && !read(key).items.length && isToday) {
-      status.textContent = "감사한 일을 먼저 써 주세요.";
+      saved.textContent = "감사한 일을 먼저 써 주세요.";
       inputs()[0].focus();
       return;
     }
-    const kept = save();
+    tell(save(), "저장되었습니다. ‘지난 감사’에서 다시 보실 수 있습니다.");
     // 브라우저가 저장 공간을 함부로 비우지 않도록 부탁합니다.
     navigator.storage?.persist?.().catch(() => {});
-    status.textContent = kept ? "저장했습니다. ‘지난 감사’에서 다시 보실 수 있습니다." : "저장하지 못했습니다. 아래 안내를 봐 주세요.";
   });
   // 나누기: 핸드폰에서는 공유 창을 열고, 공유 창이 없는 기기에서는 글을 복사합니다. 받을 곳은 쓴 사람이 고릅니다.
   const share = button("text-button", "밴드·카카오톡으로 나누기", async () => {
@@ -135,14 +144,16 @@ function showDay(key) {
       status.textContent = "이 브라우저에서는 나누기가 되지 않습니다. 크롬이나 사파리에서 열어 주세요.";
     }
   });
+  bar.append(done, saved);
   view.replaceChildren(
     ...(isToday ? [] : [link("#mine", "back", "지난 감사로 돌아가기")]),
     heading(isToday ? "오늘의 감사" : `${dayName(key)}의 감사`),
     el("p", "lead", isToday ? `${dayName(key)}입니다. 오늘 하루 감사한 일을 적어 보세요. 한 가지만 쓰셔도 됩니다.` : "고치거나 더 쓰실 수 있습니다. 칸을 비우면 그 감사는 지워집니다."),
     list,
     button("text-button", "한 칸 더 쓰기", () => add().focus()),
+    bar,
+    el("div", "actions", share),
     status,
-    el("div", "actions", done, share),
   );
   inputs().forEach(fit);
 }
@@ -195,7 +206,7 @@ function showMine(message = "") {
   status.setAttribute("role", "status");
   const actions = el("div", "actions");
   if (days.length) {
-    actions.append(button("main-button", "파일로 저장하기", () => {
+    actions.append(button("main-button", "파일로 보관하기", () => {
       const data = { kind: "hansomang-gamsa", days: Object.fromEntries(allDays().map(({ key, ...record }) => [key, record])) };
       const a = link(URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" })), "");
       a.download = `hansomang-gamsa-${today()}.json`;
@@ -203,8 +214,8 @@ function showMine(message = "") {
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }));
   }
-  actions.append(button("text-button", "저장한 파일 불러오기", () => file.click()), file);
-  nodes.push(el("div", "keep", el("h2", "", "쓴 감사 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 쓰신 감사가 사라집니다. 가끔 파일로 저장해 두시면 다시 불러올 수 있습니다."), actions, status));
+  actions.append(button("text-button", "보관한 파일 불러오기", () => file.click()), file);
+  nodes.push(el("div", "keep", el("h2", "", "쓴 감사 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 쓰신 감사가 사라집니다. 가끔 파일로 보관해 두시면 다시 불러올 수 있습니다."), actions, status));
   view.replaceChildren(...nodes);
 }
 
