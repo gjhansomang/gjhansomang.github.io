@@ -1,0 +1,151 @@
+:root {
+  --night: #160d45;
+  --violet: #2c1a86;
+  --peach: #ffb48f;
+  --ink: #1a1630;
+  --soft: #625d78;
+  --line: #e1deec;
+  --edge: max(1.5rem, calc((100% - 76rem) / 2));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #fff; color: var(--ink);
+  font: 400 1.0625rem/1.75 "Gothic A1", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+a { color: var(--violet); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--peach); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.empty { color: var(--soft); }
+
+/* 큰 그림 위에 놓이는 메뉴 */
+.top {
+  position: absolute; inset: 0 0 auto; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  padding: 1.6rem var(--edge);
+}
+
+.logo img { width: 12.5rem; height: auto; }
+nav { display: flex; gap: 2.4rem; }
+nav a { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; padding: .3rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { border-color: var(--peach); }
+
+/* 큰 그림 */
+.slider { position: relative; height: clamp(38rem, 88vh, 54rem); overflow: hidden; background: var(--night); }
+.slide {
+  position: absolute; inset: 0; z-index: 0; color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 5rem var(--edge) 9rem;
+  opacity: 0; visibility: hidden; transition: opacity 1.2s, visibility 1.2s;
+}
+.slide.on { opacity: 1; visibility: visible; }
+.photo { position: absolute; inset: 0; z-index: -1; background: 78% bottom / cover; }
+.plain .photo {
+  background-image:
+    radial-gradient(60% 55% at 88% 100%, #ffb48fd9, #ffb48f00),
+    radial-gradient(75% 85% at 78% 92%, #d667b8b3, #d667b800),
+    radial-gradient(90% 110% at 65% 70%, #6a45d6, #6a45d600),
+    linear-gradient(120deg, #1d1062, #3a2391);
+  background-position: center; background-size: 100% 100%;
+}
+.plain .photo::after { content: ""; position: absolute; inset: 0 0 8.4rem; background: url("images/church.svg") 80% bottom / max(100%, 80rem) auto no-repeat; }
+.shade .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #160d45e6, #160d4599 45%, #160d4526), linear-gradient(#160d4599, #160d4500 30%); }
+.label { margin-bottom: 1.2rem; font-size: 1.15rem; font-weight: 700; color: var(--peach); }
+.slogan { font-size: clamp(2.6rem, 6.4vw, 5.6rem); font-weight: 800; line-height: 1.18; letter-spacing: -.045em; white-space: pre-line; }
+.sub { margin-top: 1.6rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.controls { position: absolute; left: var(--edge); bottom: 10.5rem; display: flex; align-items: center; margin-left: -.5rem; }
+.controls button { border: 0; background: none; color: #fff; cursor: pointer; font: inherit; font-size: .95rem; }
+.dot { width: 3rem; height: 1.9rem; display: grid; align-items: center; padding: 0 .4rem; }
+.dot::before { content: ""; height: 3px; background: #ffffff73; }
+.dot[aria-current="true"]::before { background: var(--peach); }
+.controls .play { padding: 0 .7rem; }
+
+/* 바로가기 */
+.quick { position: relative; margin-top: -8.5rem; padding: 0 var(--edge); background: #160d45e0; display: grid; grid-template-columns: 2.1fr repeat(6, 1fr); }
+.quick a { color: #fff; text-decoration: none; height: 8.5rem; border-right: 1px solid #ffffff26; }
+.sermon-card { display: flex; flex-direction: column; justify-content: center; padding-right: 1.5rem; }
+.sermon-card span:first-child { color: var(--peach); font-weight: 700; }
+.sermon-card strong { font-size: 1.3rem; line-height: 1.45; }
+.tile { display: grid; place-content: center; justify-items: center; gap: .5rem; font-weight: 500; }
+.tile svg { width: 2.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tile:hover { background: var(--violet); }
+
+/* 본문 */
+section:not(.slider) { max-width: 79rem; margin: 0 auto; padding: 7rem 1.5rem; }
+h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.25; letter-spacing: -.035em; margin-bottom: 2rem; }
+h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.about, .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; }
+.vision { font-size: 1.4rem; font-weight: 500; margin-bottom: .8rem; }
+.pastor { display: flex; gap: 1.5rem; padding-top: .6rem; }
+.pastor img { width: 11rem; }
+
+.worship { background: linear-gradient(100deg, var(--night), #4a2fae); color: #fff; }
+.worship .empty { color: #d2c8ff; }
+.sunday { font-size: 1.2rem; margin-bottom: 3rem; }
+.sunday strong { color: var(--peach); }
+.worship dl, .visit dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
+.worship dt { font-size: 1.5rem; font-weight: 700; }
+.worship dd { font-size: 1.2rem; }
+
+.split, #photos { padding-top: 0 !important; }
+.rows { border-top: 2px solid var(--ink); }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.5rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+.row-body { flex: 1; display: grid; }
+.row-body strong { font-size: 1.15rem; }
+.date, .row-body span { color: var(--soft); }
+.month + .month { margin-top: 3rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; }
+
+.lock { margin-bottom: 3rem; padding: 2rem; background: #f3f1fa; }
+.lock label { font-weight: 500; }
+.lock div { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+.lock input { flex: 1 1 12rem; min-width: 0; max-width: 20rem; padding: .8rem 1rem; border: 1px solid var(--soft); font: inherit; }
+.lock button { padding: .8rem 1.7rem; border: 0; background: var(--violet); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.lock button:disabled { opacity: .6; }
+.lock p { margin-top: .6rem; }
+.lock p:empty { display: none; }
+.relock { margin-top: 2rem; border: 0; background: none; color: var(--violet); font: inherit; text-decoration: underline; cursor: pointer; }
+
+.visit { background: #f3f1fa; }
+.visit section { display: grid; grid-template-columns: 22rem 1fr; gap: 4.5rem; align-items: center; }
+#visit-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 15%; }
+.address { font-size: 1.4rem; font-weight: 500; margin-bottom: 2rem; }
+.visit dt { font-weight: 700; }
+.transit { grid-column: 1 / -1; }
+#transit-map img { width: 100%; max-width: 36rem; margin-top: .6rem; }
+.button { display: inline-block; margin-top: 2rem; padding: .9rem 1.7rem; background: var(--violet); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--night); }
+footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--night); color: #fff; }
+
+@media (max-width: 860px) {
+  .top { flex-direction: column; align-items: stretch; gap: .5rem; padding-top: 1.1rem; }
+  .logo img { width: 10.5rem; }
+  /* 컴퓨터 화면처럼 메뉴를 한 줄로. 글씨는 화면 너비에 맞춰 작아집니다. */
+  nav { justify-content: space-between; gap: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  nav a { font-size: clamp(10.5px, 3.4vw, 17px); padding: .6rem 0; }
+  .slider { height: 38rem; }
+  .slide { justify-content: flex-start; padding-top: 9.5rem; }
+  .plain .photo::after { bottom: 0; background-size: auto 14.5rem; background-position: 84% bottom; }
+  .controls { bottom: 1.2rem; }
+  .plain .photo {
+  background-image:
+    radial-gradient(60% 55% at 88% 100%, #ffb48fd9, #ffb48f00),
+    radial-gradient(75% 85% at 78% 92%, #d667b8b3, #d667b800),
+    radial-gradient(90% 110% at 65% 70%, #6a45d6, #6a45d600),
+    linear-gradient(120deg, #1d1062, #3a2391);
+  background-position: center; background-size: 100% 100%;
+}
+.shade .photo::after { background: linear-gradient(#160d45d9, #160d4573); }
+  .quick { margin-top: 0; background: var(--night); grid-template-columns: repeat(3, 1fr); padding-bottom: 1rem; }
+  .quick a { height: 6.8rem; border: 0; }
+  .quick .sermon-card { grid-column: 1 / -1; }
+  .about, .split, .visit section { grid-template-columns: 1fr; gap: 3.5rem; }
+  section:not(.slider) { padding: 4.5rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .slide { transition: none; } }

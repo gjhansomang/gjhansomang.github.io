@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한소망교회</title>
+<meta name="description" content="기독교대한하나님의성회 한소망교회(경주시 외동읍) 홈페이지입니다. 예배 시간, 설교, 주보, 오시는 길을 안내합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="home">
+  <a class="logo" href="#home"><img src="images/logo-white.png" alt="기독교대한하나님의성회 한소망교회" width="592" height="152"></a>
+  <nav aria-label="주 메뉴">
+    <a href="#about">교회 소개</a>
+    <a href="#worship">예배 시간</a>
+    <a href="#sermons">설교</a>
+    <a href="#news">주보·소식</a>
+    <a href="#photos">사진</a>
+    <a href="#visit">오시는 길</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="hidden">한소망교회</h1>
+  <section class="slider" aria-label="교회 표어">
+    <div id="slides"></div>
+    <div class="controls" id="controls"></div>
+  </section>
+
+  <div class="quick">
+    <a class="sermon-card" href="#sermons">
+      <span>이번 주 설교</span>
+      <strong id="latest-title"></strong>
+      <span id="latest-verse"></span>
+    </a>
+    <a class="tile" href="#about"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v12M19 9h10M10 42V26l14-11 14 11v16zM20 42V32h8v10"/></svg>교회 소개</a>
+    <a class="tile" href="#worship"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg>예배 시간</a>
+    <a class="tile" href="#news"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v9h7l17 9V11l-17 9zM38 18q5 6 0 13M15 29l3 11h5l-3-9"/></svg>교회 소식</a>
+    <a class="tile" href="#bulletins"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12q-8-5-18-4v30q10-1 18 4 8-5 18-4V8q-10-1-18 4zM24 12v30"/></svg>주보</a>
+    <a class="tile" href="#photos"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h9l4-6h10l4 6h9v26H6z"/><circle cx="24" cy="26" r="8"/></svg>사진</a>
+    <a class="tile" href="#visit"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44S9 29 9 19a15 15 0 0 1 30 0c0 10-15 25-15 25z"/><circle cx="24" cy="19" r="5"/></svg>오시는 길</a>
+  </div>
+
+  <section class="about" id="about">
+    <div>
+      <h2>교회 소개</h2>
+      <p class="vision" id="about-title"></p>
+      <p id="about-text"></p>
+    </div>
+    <div class="pastor">
+      <div id="pastor-photo"></div>
+      <div>
+        <h3 id="pastor-name"></h3>
+        <p id="pastor-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="worship" id="worship">
+    <section>
+      <h2>예배 시간</h2>
+      <p class="sunday">다가오는 주일은 <strong id="sunday-date"></strong>입니다</p>
+      <dl id="services"></dl>
+    </section>
+  </div>
+
+  <section id="sermons">
+    <h2>설교</h2>
+    <ul class="rows" id="sermon-list"></ul>
+  </section>
+
+  <section class="split" id="news">
+    <div>
+      <h2>교회 소식</h2>
+      <ul class="rows" id="news-list"></ul>
+    </div>
+    <div id="bulletins">
+      <h2>주보</h2>
+      <ul class="rows" id="bulletin-list"></ul>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2>사진</h2>
+    <form class="lock" id="photo-lock" hidden>
+      <label for="photo-password">행사 사진은 성도님만 볼 수 있습니다. 교회에서 받은 비밀번호를 넣어 주세요.</label>
+      <div>
+        <input id="photo-password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="비밀번호">
+        <button type="submit">사진 보기</button>
+      </div>
+      <p id="photo-message" role="status"></p>
+    </form>
+    <div id="photo-list"></div>
+    <button class="relock" id="photo-relock" type="button" hidden>이 기기에서 사진 다시 잠그기</button>
+  </section>
+
+  <div class="visit" id="visit">
+    <section>
+      <div id="visit-photo"></div>
+      <div>
+      <h2>오시는 길</h2>
+      <p class="address" id="address"></p>
+      <dl>
+        <div><dt>전화</dt><dd id="phone"></dd></div>
+        <div><dt>주차</dt><dd id="parking"></dd></div>
+        <div class="transit"><dt>대중교통</dt><dd id="transit-map"></dd><dd id="transit"></dd></div>
+      </dl>
+      <a class="button" id="map-link" target="_blank" rel="noopener" hidden>네이버 지도에서 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>기독교대한하나님의성회 한소망교회</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

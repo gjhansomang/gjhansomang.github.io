@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f86"/><stop offset="1" stop-color="#1c0f58"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d6"/><stop offset="1" stop-color="#ffb48f"/></linearGradient>
+  </defs>
+  <path d="M0 440Q260 350 560 400T1120 350T1600 300V520H0z" fill="#4a2596" opacity=".55"/>
+  <path d="M1012 72h6v80h-6zM996 94h38v6h-38z" fill="#fff0d6"/>
+  <path d="M1000 152l30 16v270h-30z" fill="url(#wall)"/>
+  <path d="M1012 190h6v44h-6z" fill="url(#light)"/>
+  <path d="M1066 438L1200 170l134 268z" fill="url(#wall)"/>
+  <path d="M1056 438L1200 150l144 288" fill="none" stroke="#ffd9bd" stroke-width="3"/>
+  <path d="M1196 236h8v190h-8zM1170 288h60v8h-60z" fill="url(#light)"/>
+  <path d="M1152 316h5v110h-5zM1134 352h5v74h-5zM1116 388h5v38h-5zM1243 316h5v110h-5zM1261 352h5v74h-5zM1279 388h5v38h-5z" fill="url(#light)" opacity=".85"/>
+  <path d="M0 480Q420 420 860 432T1600 396V520H0z" fill="#1a0e52"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 131" font-family="'Gothic A1','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="8.5" fill="#1a1630">
+  <rect width="238" height="131" fill="#e2ddf2"/>
+  <path d="M0 93.5h238M70.500 0v131M70.500 36h77" stroke="#fff" stroke-width="9" fill="none"/>
+  <path d="M0 66h238M5 63v6M14.4 63v6M23.8 63v6M33.2 63v6M42.6 63v6M52 63v6M61.4 63v6M70.8 63v6M80.2 63v6M89.6 63v6M99 63v6M108.4 63v6M117.8 63v6M127.2 63v6M136.6 63v6M146 63v6M155.4 63v6M164.8 63v6M174.2 63v6M183.6 63v6M193 63v6M202.4 63v6M211.8 63v6M221.2 63v6M230.6 63v6" stroke="#625d78" stroke-width="1" fill="none"/>
+  <g fill="#625d78"><circle cx="85" cy="12" r="3"/><circle cx="149" cy="12" r="3"/><circle cx="85" cy="114" r="3"/></g>
+  <text x="91" y="15">숲별단지</text>
+  <text x="155" y="15">현대공조·모화공단</text>
+  <text x="91" y="117">모화초등학교</text>
+  <text x="232" y="59" text-anchor="end" font-size="7.500" fill="#625d78">철길</text>
+  <text x="5" y="108" fill="#2c1a86" font-weight="700">← 입실방면</text>
+  <text x="233" y="108" text-anchor="end" fill="#2c1a86" font-weight="700">울산방면 →</text>
+  <circle cx="153.500" cy="36" r="10" fill="#2c1a86"/>
+  <path d="M153.500 30v12M149.500 34h8" stroke="#fff" stroke-width="2" fill="none"/>
+  <text x="167" y="40" font-size="11" font-weight="700" fill="#2c1a86">한소망교회</text>
+</svg>

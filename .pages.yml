@@ -1,0 +1,112 @@
+# Pages CMS(app.pagescms.org) 관리 화면 설정
+media:
+  - name: images
+    label: 사진 보관함 (누구나 볼 수 있음)
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, svg]
+    rename: random
+    maxsize: 10MB
+  - name: files
+    label: 주보 보관함
+    input: files
+    output: /files
+    extensions: [pdf]
+    rename: random
+    maxsize: 20MB
+
+content:
+  - name: news
+    label: 교회 소식
+    type: file
+    path: content/news.json
+    list: { collapsible: { collapsed: true, summary: "{date} {title}" } }
+    operations: { delete: false }
+    fields:
+      - { name: date, label: 날짜, type: date, required: true }
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: text, label: 내용, type: text }
+
+  - name: sermons
+    label: 설교
+    type: file
+    path: content/sermons.json
+    list: { collapsible: { collapsed: true, summary: "{date} {title}" } }
+    operations: { delete: false }
+    fields:
+      - { name: date, label: 날짜, type: date, required: true }
+      - { name: title, label: 설교 제목, type: string, required: true }
+      - { name: verse, label: 본문 말씀, type: string, description: "예: 요한복음 3:16" }
+      - { name: link, label: 영상 주소, type: string, description: "유튜브 주소를 붙여 넣으세요. 없으면 비워 두세요." }
+
+  - name: photos
+    label: 사진
+    type: file
+    path: content/photos.json
+    list: { collapsible: { collapsed: true, summary: "{date} {caption}" } }
+    operations: { delete: false }
+    fields:
+      - { name: file, label: 사진 파일, type: string, readonly: true, description: "행사 사진은 비밀번호로 잠겨 있어 여기서 새로 넣을 수 없습니다. 새 사진은 Claude에게 맡겨 주세요. 설명과 날짜는 여기서 고쳐도 됩니다." }
+      - { name: caption, label: 설명, type: string }
+      - { name: date, label: 찍은 달, type: date, description: "아무 날이나 고르면 그 달로 묶입니다. 비워 두면 '교회 모습'에 나옵니다.", options: { format: yyyy-MM } }
+      - name: position
+        label: 잘릴 때 보일 부분
+        type: select
+        options:
+          placeholder: 가운데
+          values:
+            - { value: top, label: 위쪽 }
+            - { value: center, label: 가운데 }
+            - { value: bottom, label: 아래쪽 }
+
+  - name: bulletins
+    label: 주보
+    type: file
+    path: content/bulletins.json
+    list: { collapsible: { collapsed: true, summary: "{date}" } }
+    operations: { delete: false }
+    fields:
+      - { name: date, label: 주일 날짜, type: date, required: true }
+      - { name: title, label: 제목, type: string, description: "비워 두면 \"주일 주보\"로 나옵니다. 특별한 예배일 때만 적어 주세요." }
+      - { name: file, label: 주보 PDF, type: file, required: true, description: "누구나 볼 수 있습니다. 헌금 명단과 성도님 연락처는 빼고 올려 주세요.", options: { media: files } }
+
+  - name: services
+    label: 예배 시간
+    type: file
+    path: content/services.json
+    list: { collapsible: { collapsed: true, summary: "{name}" } }
+    operations: { delete: false }
+    fields:
+      - { name: name, label: 예배 이름, type: string, required: true }
+      - { name: time, label: 시간, type: string }
+      - { name: place, label: 덧붙일 말, type: string }
+
+  - name: church
+    label: 교회 소개와 연락처
+    type: file
+    path: content/church.json
+    operations: { delete: false }
+    fields:
+      - { name: aboutTitle, label: 표어, type: string }
+      - { name: aboutText, label: 소개 글, type: text }
+      - { name: pastorName, label: 담임 목사, type: string }
+      - { name: pastorText, label: 담임 목사 아래 글, type: text }
+      - { name: pastorPhoto, label: 목사님 사진, type: image, options: { media: images } }
+      - { name: address, label: 주소, type: string }
+      - { name: phone, label: 전화번호, type: string, description: "비워 두면 전화 칸이 보이지 않습니다." }
+      - { name: parking, label: 주차 안내, type: string }
+      - { name: transit, label: 버스 안내, type: text, description: "약도 아래에 나옵니다." }
+      - { name: transitMap, label: 약도, type: image, options: { media: images } }
+      - { name: visitPhoto, label: 오시는 길 사진, type: image, options: { media: images } }
+
+  - name: slides
+    label: 첫 화면 큰 그림
+    type: file
+    path: content/slides.json
+    list: { collapsible: { collapsed: true, summary: "{title}" } }
+    operations: { delete: false }
+    fields:
+      - { name: photo, label: 사진, type: image, description: "비워 두면 보라색 교회 그림이 나옵니다.", options: { media: images } }
+      - { name: label, label: 작은 글, type: string }
+      - { name: title, label: 큰 글, type: text, required: true, description: "줄을 바꾸면 화면에서도 줄이 바뀝니다." }
+      - { name: text, label: 아래 글, type: string }
