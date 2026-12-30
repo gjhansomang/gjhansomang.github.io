@@ -76,6 +76,10 @@ function setCheck(key, on) {
 }
 // 실수로 눌러 체크가 풀리지 않도록, 풀기 전에 한 번 물어봅니다.
 function askUncheck(day) {
+  if (!window.HTMLDialogElement) { // 물어보는 창이 없는 옛 핸드폰 브라우저
+    if (confirm(`체크를 풀까요?\n${dayName(day.date)} ${day.read}`)) setCheck(day.date, false);
+    return;
+  }
   const box = el("dialog", "ask");
   const title = el("h2", "", "체크를 풀까요?");
   title.id = "ask-title";
