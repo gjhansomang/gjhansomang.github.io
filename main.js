@@ -122,6 +122,8 @@ $("sunday-date").textContent = `${sunday.getMonth() + 1}월 ${sunday.getDate()}�
 fill("about-title", C.aboutTitle);
 fill("about-text", C.aboutText);
 $("about-text").hidden = !C.aboutText;
+$("greeting-text").textContent = C.greeting || "";
+$("greeting").hidden = !C.greeting;
 fill("pastor-name", C.pastorName || "섬기는 사람");
 fill("pastor-text", C.pastorText);
 if (C.pastorPhoto) $("pastor-photo").append(photo(C.pastorPhoto, C.pastorName));

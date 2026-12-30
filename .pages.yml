@@ -89,6 +89,7 @@ content:
     fields:
       - { name: aboutTitle, label: 표어, type: string }
       - { name: aboutText, label: 소개 글, type: text }
+      - { name: greeting, label: 담임목사 인사말, type: text, description: "줄을 바꾸면 화면에서도 줄이 바뀝니다. 비워 두면 인사말이 보이지 않습니다." }
       - { name: pastorName, label: 담임 목사, type: string }
       - { name: pastorText, label: 담임 목사 아래 글, type: text }
       - { name: pastorPhoto, label: 목사님 사진, type: image, options: { media: images } }
