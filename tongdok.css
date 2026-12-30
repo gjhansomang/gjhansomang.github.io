@@ -5,7 +5,7 @@
 .pilsa h3 { margin: 1.6rem 0 0; padding: .5rem .8rem; background: #f3f1fa; font-size: 1rem; }
 .plan { border-top: 2px solid var(--ink); }
 .plan li { border-bottom: 1px solid var(--line); }
-.plan label { display: grid; grid-template-columns: 1.7rem 5.6rem 1fr auto; align-items: center; gap: .2rem .9rem; padding: .9rem .8rem; cursor: pointer; }
+.plan label { display: grid; grid-template-columns: 1.7rem 7.6rem 1fr auto; align-items: center; gap: .2rem .9rem; padding: .9rem .8rem; cursor: pointer; }
 .plan label:hover { background: #faf9fd; }
 .plan input { width: 1.6rem; height: 1.6rem; accent-color: var(--violet); cursor: pointer; }
 .plan input:focus-visible { outline: 3px solid var(--peach); outline-offset: 2px; }
@@ -15,6 +15,16 @@
 .plan .checked strong { color: #6d5bc4; }
 .turns { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
 .chapters.months { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); margin-top: 0; }
+.ask { width: min(24rem, calc(100% - 2.4rem)); margin: auto; padding: 1.6rem; border: 0; color: var(--ink); }
+.ask::backdrop { background: #160d4599; }
+.ask h2 { margin-bottom: .5rem; font-size: 1.4rem; }
+.ask .actions { margin-top: 1.3rem; }
+.ask button { font: inherit; cursor: pointer; }
+.ask .main-button { font-weight: 700; }
+.save-bar { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: .4rem 1.2rem; margin-top: 2rem; padding: .8rem; padding-bottom: calc(.8rem + env(safe-area-inset-bottom)); border-top: 2px solid var(--violet); background: #fff; }
+.save-bar .main-button { flex: none; }
+.save-bar p { font-weight: 700; color: var(--violet); line-height: 1.45; }
+.save-bar.failed p { color: #8a1c00; }
 
 @media (max-width: 480px) {
   .plan label { grid-template-columns: 1.7rem 1fr auto; padding: .8rem .4rem; }
