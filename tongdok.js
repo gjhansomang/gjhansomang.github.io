@@ -51,13 +51,17 @@ function read() {
 }
 function write(checks) {
   try {
-    localStorage.setItem(slot(), JSON.stringify(checks));
+    const text = JSON.stringify(checks);
+    localStorage.setItem(slot(), text);
+    if (localStorage.getItem(slot()) !== text) throw new Error("저장되지 않음");
     memory = null;
+    return true;
   } catch {
     memory = checks;
     const note = document.getElementById("store-note");
     note.textContent = "이 브라우저에서는 체크하신 것이 저장되지 않습니다. 창을 닫으면 지워지니 크롬이나 사파리에서 열어 주세요.";
     note.className = "alert";
+    return false;
   }
 }
 function setCheck(key, on) {
@@ -69,6 +73,19 @@ function setCheck(key, on) {
   // 브라우저가 저장 공간을 함부로 비우지 않도록 부탁합니다.
   navigator.storage?.persist?.().catch(() => {});
   update();
+}
+// 실수로 눌러 체크가 풀리지 않도록, 풀기 전에 한 번 물어봅니다.
+function askUncheck(day) {
+  const box = el("dialog", "ask");
+  const title = el("h2", "", "체크를 풀까요?");
+  title.id = "ask-title";
+  box.setAttribute("aria-labelledby", title.id);
+  const keep = button("main-button", "그대로 두기", () => box.close());
+  keep.autofocus = true;
+  box.append(title, el("p", "", `${dayName(day.date)} ${day.read}`), el("div", "actions", keep, button("text-button", "체크 풀기", () => { box.close(); setCheck(day.date, false); })));
+  box.onclose = () => box.remove();
+  document.body.append(box);
+  box.showModal();
 }
 function count(list, checks) {
   const done = list.filter((d) => d.date in checks);
@@ -90,7 +107,7 @@ function progress() {
 }
 
 function todayBox(day, label) {
-  const toggle = button("main-button", "", () => setCheck(day.date, !(day.date in read())));
+  const toggle = button("main-button", "", () => (day.date in read() ? askUncheck(day) : setCheck(day.date, true)));
   const status = el("p");
   status.setAttribute("role", "status");
   updates.push((checks) => {
@@ -119,7 +136,11 @@ function monthList(month) {
     }
     const box = el("input");
     box.type = "checkbox";
-    box.onchange = () => setCheck(day.date, box.checked);
+    box.onchange = () => {
+      if (box.checked) { setCheck(day.date, true); return; }
+      box.checked = true;
+      askUncheck(day);
+    };
     const what = el("div", "", el("strong", "", day.read));
     if (day.note) what.append(el("em", "", day.note));
     const when = el("span", "when", `${month}/${Number(day.date.slice(8))} (${weekday(day.date)})${day.date === today() ? " 오늘" : ""}`);
@@ -136,6 +157,24 @@ function monthList(month) {
   return nodes;
 }
 
+// 저장하기: 체크할 때마다 저절로 저장되지만, 눌러서 저장된 것을 확인할 수 있게 합니다.
+function saveBar() {
+  const status = el("p");
+  status.setAttribute("role", "status");
+  const bar = el("div", "save-bar", button("main-button", "저장하기", () => {
+    const checks = read();
+    const kept = write(checks);
+    bar.classList.toggle("failed", !kept);
+    status.textContent = kept ? `저장되었습니다. 지금까지 ${Object.keys(checks).length}일을 읽으셨습니다.` : "저장하지 못했습니다. 크롬이나 사파리에서 열어 주세요.";
+  }), status);
+  // 체크를 바꾸면 앞의 안내를 지웁니다. 저장이 막혀 있으면 바로 알립니다.
+  updates.push(() => {
+    bar.classList.toggle("failed", Boolean(memory));
+    status.textContent = memory ? "저장하지 못했습니다. 크롬이나 사파리에서 열어 주세요." : "";
+  });
+  return bar;
+}
+
 let shownDay = "";
 function showToday() {
   shownDay = today();
@@ -148,12 +187,12 @@ function showToday() {
   } else {
     nodes.push(el("p", "lead", `${year}년 통독표입니다. 남은 말씀이 있으면 이어서 읽고 체크하셔도 됩니다.`), ...progress());
   }
-  nodes.push(...monthList(day ? monthOf(shownDay) : shownDay < days[0].date ? 1 : 12));
+  nodes.push(...monthList(day ? monthOf(shownDay) : shownDay < days[0].date ? 1 : 12), saveBar());
   view.replaceChildren(...nodes);
 }
 
 function showMonth(month) {
-  view.replaceChildren(link("#", "back", "오늘 말씀으로 가기"), heading(`${year}년 ${month}월`), ...progress(), ...monthList(month));
+  view.replaceChildren(link("#", "back", "오늘 말씀으로 가기"), heading(`${year}년 ${month}월`), ...progress(), ...monthList(month), saveBar());
 }
 
 // 나의 통독: 달마다 얼마나 읽었는지 보고, 체크한 것을 파일로 보관합니다.
@@ -190,18 +229,18 @@ function showMine(message = "") {
   status.setAttribute("role", "status");
   const actions = el("div", "actions");
   if (Object.keys(checks).length) {
-    actions.append(button("main-button", "파일로 저장하기", () => {
+    actions.append(button("main-button", "파일로 보관하기", () => {
       const a = link(URL.createObjectURL(new Blob([JSON.stringify({ kind: "hansomang-tongdok", days: read() })], { type: "application/json" })), "");
       a.download = `hansomang-tongdok-${today()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }));
   }
-  actions.append(button("text-button", "저장한 파일 불러오기", () => file.click()), file);
+  actions.append(button("text-button", "보관한 파일 불러오기", () => file.click()), file);
   view.replaceChildren(
     heading("나의 통독"), ...progress(),
     el("h2", "", "달마다 보기"), el("div", "chapters months", ...months),
-    el("div", "keep", el("h2", "", "체크한 것 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 체크하신 것이 사라집니다. 가끔 파일로 저장해 두시면 다시 불러올 수 있습니다."), actions, status),
+    el("div", "keep", el("h2", "", "체크한 것 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 체크하신 것이 사라집니다. 가끔 파일로 보관해 두시면 다시 불러올 수 있습니다."), actions, status),
   );
 }
 
