@@ -21,10 +21,6 @@
 .ask .actions { margin-top: 1.3rem; }
 .ask button { font: inherit; cursor: pointer; }
 .ask .main-button { font-weight: 700; }
-.save-bar { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: .4rem 1.2rem; margin-top: 2rem; padding: .8rem; padding-bottom: calc(.8rem + env(safe-area-inset-bottom)); border-top: 2px solid var(--violet); background: #fff; }
-.save-bar .main-button { flex: none; }
-.save-bar p { font-weight: 700; color: var(--violet); line-height: 1.45; }
-.save-bar.failed p { color: #8a1c00; }
 
 @media (max-width: 480px) {
   .plan label { grid-template-columns: 1.7rem 1fr auto; padding: .8rem .4rem; }

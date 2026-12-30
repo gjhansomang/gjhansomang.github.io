@@ -50,7 +50,9 @@ function read(key) {
 }
 function write(key, record) {
   try {
-    localStorage.setItem(PREFIX + key, JSON.stringify(record));
+    const text = JSON.stringify(record);
+    localStorage.setItem(PREFIX + key, text);
+    if (localStorage.getItem(PREFIX + key) !== text) throw new Error("저장되지 않음");
     memory.delete(key);
     return true;
   } catch {
@@ -144,16 +146,29 @@ function showChapter(book, number, chapter) {
   const count = el("p", "soft");
   const desk = el("div", "desk");
   const written = el("div");
+  // 저장하기: 쓸 때마다 저절로 저장되지만, 눌러서 저장된 것을 확인할 수 있게 합니다.
+  const saved = el("p");
+  saved.setAttribute("role", "status");
+  const tell = (kept, message = "") => {
+    bar.classList.toggle("failed", !kept);
+    saved.textContent = kept ? message : "저장하지 못했습니다. 크롬이나 사파리에서 열어 주세요.";
+  };
+  const bar = el("div", "save-bar still", button("main-button", "저장하기", () => {
+    record = read(key);
+    if (!Object.keys(record.verses).length && !record.draft) { tell(true, "말씀을 먼저 써 주세요."); return; }
+    navigator.storage?.persist?.().catch(() => {});
+    tell(write(key, record), "저장되었습니다. 다음에 이어서 쓰실 수 있습니다.");
+  }), saved);
   const head = [link(`#${book.id}`, "back", `${book.name} 다른 ${book.unit} 고르기`), heading(`${book.name} ${number}${book.unit}`)];
   if (chapter.title) head.push(el("p", "psalm-title", chapter.title));
-  view.replaceChildren(...head, el("div", "meter", meterFill), count, desk, written);
+  view.replaceChildren(...head, el("div", "meter", meterFill), count, desk, bar, written);
 
   function save(change) {
     // 다른 창에서 쓴 절을 덮어쓰지 않도록 저장된 것을 다시 읽어 합칩니다.
     record = read(key);
     change(record);
     record.at = Date.now();
-    write(key, record);
+    tell(write(key, record));
   }
 
   function drawDesk(focus) {
@@ -290,7 +305,7 @@ function showMine(message = "") {
   status.setAttribute("role", "status");
   const actions = el("div", "actions");
   if (records.length) {
-    actions.append(button("main-button", "파일로 저장하기", () => {
+    actions.append(button("main-button", "파일로 보관하기", () => {
       const chapters = Object.fromEntries(records.map(({ key, ...record }) => [key, record]));
       const a = link(URL.createObjectURL(new Blob([JSON.stringify({ kind: "hansomang-pilsa", chapters })], { type: "application/json" })), "");
       const now = new Date();
@@ -299,8 +314,8 @@ function showMine(message = "") {
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }));
   }
-  actions.append(button("text-button", "저장한 파일 불러오기", () => file.click()), file);
-  nodes.push(el("div", "keep", el("h2", "", "쓴 말씀 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 쓰신 말씀이 사라집니다. 가끔 파일로 저장해 두시면 다시 불러올 수 있습니다."), actions, status));
+  actions.append(button("text-button", "보관한 파일 불러오기", () => file.click()), file);
+  nodes.push(el("div", "keep", el("h2", "", "쓴 말씀 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 쓰신 말씀이 사라집니다. 가끔 파일로 보관해 두시면 다시 불러올 수 있습니다."), actions, status));
   view.replaceChildren(...nodes);
 }
 

@@ -58,6 +58,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .keep h2 { margin: 0 0 .5rem; }
 .keep .actions { margin-top: 1rem; }
 
+/* 저장하기 단추와 저장 결과. 글을 쓰는 화면에서는 글칸을 가리지 않도록 제자리에 둡니다(still). */
+.save-bar { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: .4rem 1.2rem; margin-top: 2rem; padding: .8rem; padding-bottom: calc(.8rem + env(safe-area-inset-bottom)); border-top: 2px solid var(--violet); background: #fff; }
+.save-bar .main-button { flex: none; }
+.save-bar p { font-weight: 700; color: var(--violet); line-height: 1.45; }
+.save-bar.failed p { color: #8a1c00; }
+.save-bar.still { position: static; }
+
 .note { padding: 1.5rem 1.2rem; text-align: center; color: var(--soft); font-size: .95rem; }
 .note .alert { color: #8a1c00; font-weight: 700; }
 
