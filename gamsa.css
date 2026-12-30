@@ -1,0 +1,13 @@
+/* 오늘의 감사 화면. 나머지 모양은 pilsa.css를 같이 씁니다. */
+.thanks { list-style: none; margin-top: 1.8rem; }
+.thanks li { display: grid; grid-template-columns: 2rem 1fr; align-items: start; margin-bottom: .8rem; }
+.thanks b { padding-top: .8rem; color: var(--violet); font-size: 1.2rem; }
+.thanks textarea { display: block; width: 100%; min-height: 3.7rem; padding: .8rem 1rem; border: 2px solid var(--violet); border-radius: 0; background: #fff; color: var(--ink); font: 400 1.2rem/1.6 "Gothic A1", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; resize: none; overflow: hidden; }
+.thanks textarea:focus { outline: 3px solid var(--peach); outline-offset: 1px; }
+.thanks textarea::placeholder { color: var(--soft); }
+.days { border-top: 2px solid var(--ink); }
+.days > li { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.days .top-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.days strong { font-size: 1.15rem; }
+.days ol { margin-top: .3rem; padding-left: 1.5rem; }
+.days ol li::marker { color: var(--violet); font-weight: 700; }
