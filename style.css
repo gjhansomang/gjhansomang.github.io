@@ -160,4 +160,4 @@ footer { padding: 2.5rem 1.5rem; text-align: center; background: var(--night); c
   .split, .visit section { grid-template-columns: 1fr; gap: 3.5rem; }
   section:not(.slider) { padding: 4.5rem 1.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .slide { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
