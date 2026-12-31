@@ -77,18 +77,15 @@ const slides = C.slides.map((s) => {
 $("slides").append(...slides);
 
 let current = 0;
-let timer = null;
+let timer;
 const dots = slides.map((_, i) => {
   const dot = el("button", "dot");
   dot.type = "button";
   dot.setAttribute("aria-label", `${i + 1}번째 그림 보기`);
-  // 누른 그림부터 다시 6초를 셉니다. 멈춰 둔 상태라면 멈춘 채로 둡니다.
-  dot.onclick = () => { show(i); if (timer) play(); };
+  // 누른 그림부터 다시 6초를 셉니다.
+  dot.onclick = () => { show(i); play(); };
   return dot;
 });
-const playButton = el("button", "play");
-playButton.type = "button";
-playButton.onclick = () => (timer ? stop() : play());
 
 function show(i) {
   current = i;
@@ -98,17 +95,11 @@ function show(i) {
 function play() {
   clearInterval(timer);
   timer = setInterval(() => show((current + 1) % slides.length), 6000);
-  playButton.textContent = "멈춤";
-}
-function stop() {
-  clearInterval(timer);
-  timer = null;
-  playButton.textContent = "재생";
 }
 show(0);
 if (slides.length > 1) {
-  $("controls").append(...dots, playButton);
-  // 기기의 "애니메이션 줄이기"가 켜져 있어도 넘깁니다. 흐려지며 바뀔 뿐 움직임은 없고, "멈춤" 단추로 멈출 수 있습니다.
+  $("controls").append(...dots);
+  // 기기의 "애니메이션 줄이기"가 켜져 있어도 넘깁니다. 흐려지며 바뀔 뿐 움직임은 없습니다.
   play();
 }
 
