@@ -1,4 +1,4 @@
-// 성경 통독 체크리스트입니다. 날마다 읽을 말씀은 content/tongdok.json에 있고, 체크한 것은 각자의 브라우저에만 저장됩니다.
+// 성경 통독 체크리스트입니다. 날마다 읽을 말씀은 content/tongdok.json에, 본문은 bible 폴더에 있고, 체크한 것은 각자의 브라우저에만 저장됩니다.
 const view = document.getElementById("view");
 
 function el(tag, className, ...children) {
@@ -32,6 +32,25 @@ const monthOf = (key) => Number(key.slice(5, 7));
 const weekday = (key) => "일월화수목금토"[dateOf(key).getDay()];
 const dayName = (key) => `${monthOf(key)}월 ${Number(key.slice(8))}일 ${weekday(key)}요일`;
 const number = (n) => n.toLocaleString("ko-KR");
+
+// 본문 파일 이름: bible/gen.json 등
+const BOOKS = new Map("창세기 gen 출애굽기 exo 레위기 lev 민수기 num 신명기 deu 여호수아 jos 사사기 jdg 룻기 rut 사무엘상 1sa 사무엘하 2sa 열왕기상 1ki 열왕기하 2ki 역대상 1ch 역대하 2ch 에스라 ezr 느헤미야 neh 에스더 est 욥기 job 시편 psa 잠언 pro 전도서 ecc 아가 sng 이사야 isa 예레미야 jer 예레미야애가 lam 에스겔 ezk 다니엘 dan 호세아 hos 요엘 jol 아모스 amo 오바댜 oba 요나 jon 미가 mic 나훔 nam 하박국 hab 스바냐 zep 학개 hag 스가랴 zec 말라기 mal 마태복음 mat 마가복음 mrk 누가복음 luk 요한복음 jhn 사도행전 act 로마서 rom 고린도전서 1co 고린도후서 2co 갈라디아서 gal 에베소서 eph 빌립보서 php 골로새서 col 데살로니가전서 1th 데살로니가후서 2th 디모데전서 1ti 디모데후서 2ti 디도서 tit 빌레몬서 phm 히브리서 heb 야고보서 jas 베드로전서 1pe 베드로후서 2pe 요한일서 1jn 요한이서 2jn 요한삼서 3jn 유다서 jud 요한계시록 rev".match(/\S+ \S+/g).map((pair) => pair.split(" ")));
+// "사무엘하 24장 · 열왕기상 1~2장"을 장마다 나눕니다.
+function chaptersOf(read) {
+  return read.split(" · ").flatMap((part) => {
+    const [, name, from, to, unit] = /^(\S+) (\d+)(?:~(\d+))?([장편])$/.exec(part);
+    return Array.from({ length: (to || from) - from + 1 }, (_, i) => ({ id: BOOKS.get(name), number: Number(from) + i, title: `${name} ${Number(from) + i}${unit}` }));
+  });
+}
+const cache = new Map();
+async function loadBook(id) {
+  if (!cache.has(id)) {
+    const response = await fetch(`bible/${id}.json`);
+    if (!response.ok) throw new Error(response.status);
+    cache.set(id, (await response.json()).chapters);
+  }
+  return cache.get(id);
+}
 
 let year = 0, days = [], byDate = new Map();
 
@@ -110,17 +129,22 @@ function progress() {
   return [el("div", "meter", fill), text];
 }
 
-function todayBox(day, label) {
+// "읽었습니다" 단추
+function checkButton(day, main = false) {
   const toggle = button("main-button", "", () => (day.date in read() ? askUncheck(day) : setCheck(day.date, true)));
   const status = el("p");
   status.setAttribute("role", "status");
   updates.push((checks) => {
     const on = day.date in checks;
     toggle.textContent = on ? "읽음 취소하기" : "읽었습니다";
-    toggle.className = on ? "main-button done" : "main-button";
+    toggle.className = main && !on ? "main-button" : "main-button done";
     status.textContent = on ? "읽으셨습니다." : "";
   });
-  return el("div", "resume today", el("div", "", label, el("strong", "", day.read), `${day.count}장`), status, toggle);
+  return [status, toggle];
+}
+function todayBox(day, label) {
+  const [status, toggle] = checkButton(day);
+  return el("div", "resume today", el("div", "", label, el("strong", "", day.read), `${day.count}장`), status, el("div", "actions", link(`#${day.date}`, "main-button", "말씀 읽기"), toggle));
 }
 
 function monthList(month) {
@@ -147,8 +171,10 @@ function monthList(month) {
     };
     const what = el("div", "", el("strong", "", day.read));
     if (day.note) what.append(el("em", "", day.note));
-    const when = el("span", "when", `${month}/${Number(day.date.slice(8))} (${weekday(day.date)})${day.date === today() ? " 오늘" : ""}`);
-    const row = el("li", "", el("label", "", box, when, what, el("span", "soft", `${day.count}장`)));
+    const when = el("span", "when", `${month}/${Number(day.date.slice(8))} (${weekday(day.date)})${day.date === today() ? " 오늘" : ""} · ${day.count}장`);
+    const open = link(`#${day.date}`, "open", "읽기");
+    open.setAttribute("aria-label", `${dayName(day.date)} ${day.read} 읽기`);
+    const row = el("li", "", el("label", "", box, when, what), open);
     updates.push((checks) => {
       box.checked = day.date in checks;
       row.className = [day.date === today() && "now", box.checked && "checked"].filter(Boolean).join(" ");
@@ -197,6 +223,52 @@ function showToday() {
 
 function showMonth(month) {
   view.replaceChildren(link("#", "back", "오늘 말씀으로 가기"), heading(`${year}년 ${month}월`), ...progress(), ...monthList(month), saveBar());
+}
+
+// 말씀 읽기: 그날의 본문을 보여 줍니다. 글씨 크기는 이 기기에 기억합니다.
+const SIZES = [1.05, 1.2, 1.4, 1.65, 1.95];
+let size = 1;
+try { const kept = Number(localStorage.getItem("tongdok-size") ?? 1); if (SIZES[kept]) size = kept; } catch {}
+let turn = 0;
+async function showReading(day) {
+  const mine = ++turn;
+  const text = el("div", "reading");
+  const resize = (step) => {
+    size = Math.min(SIZES.length - 1, Math.max(0, size + step));
+    text.style.fontSize = `${SIZES[size]}rem`;
+    smaller.disabled = size === 0;
+    bigger.disabled = size === SIZES.length - 1;
+    if (step) try { localStorage.setItem("tongdok-size", String(size)); } catch {}
+  };
+  const smaller = button("text-button", "글씨 작게", () => resize(-1));
+  const bigger = button("text-button", "글씨 크게", () => resize(1));
+  resize(0);
+  text.append(el("p", "soft", "말씀을 불러오고 있습니다."));
+  const month = monthOf(day.date);
+  view.replaceChildren(
+    link(`#${month}`, "back", `${month}월 통독표로 가기`),
+    heading(day.read),
+    el("div", "sizes", el("span", "soft", dayName(day.date)), smaller, bigger),
+    text,
+  );
+  let parts;
+  try {
+    parts = await Promise.all(chaptersOf(day.read).map(async ({ id, number, title }) => ({ title, chapter: (await loadBook(id))[number - 1] })));
+  } catch (error) {
+    console.error(error);
+    if (mine === turn) text.replaceChildren(el("p", "", "말씀을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."), button("main-button", "다시 불러오기", () => showReading(day)));
+    return;
+  }
+  if (mine !== turn) return;
+  text.replaceChildren(...parts.flatMap(({ title, chapter }) => [
+    el("h2", "", title),
+    ...(chapter.title ? [el("p", "psalm-title", chapter.title)] : []),
+    ...chapter.verses.map(([label, verse]) => el("p", verse ? "" : "soft", el("b", "", label), verse || "(없음)")),
+  ]));
+  const [status, toggle] = checkButton(day, true);
+  const next = days[days.indexOf(day) + 1];
+  view.append(el("div", "resume today", el("div", "", dayName(day.date), el("strong", "", day.read)), status, el("div", "actions", toggle, ...(next ? [link(`#${next.date}`, "", `다음 날 말씀 (${next.read})`)] : []))));
+  update();
 }
 
 // 나의 통독: 달마다 얼마나 읽었는지 보고, 체크한 것을 파일로 보관합니다.
@@ -250,9 +322,11 @@ function showMine(message = "") {
 
 function draw(message) {
   updates = [];
+  turn++;
   shownDay = "";
   const where = location.hash.slice(1);
   if (where === "mine") showMine(message);
+  else if (byDate.has(where)) showReading(byDate.get(where));
   else if (/^([1-9]|1[0-2])$/.test(where)) showMonth(Number(where));
   else showToday();
   update();
@@ -283,6 +357,8 @@ document.addEventListener("visibilitychange", () => {
 });
 // 다른 창에서 체크한 것을 이 창에도 보여 줍니다.
 addEventListener("storage", (event) => {
-  if (days.length && (event.key === null || event.key === slot())) draw();
+  if (!days.length || (event.key !== null && event.key !== slot())) return;
+  if (byDate.has(location.hash.slice(1))) update(); // 읽던 자리를 잃지 않게 합니다.
+  else draw();
 });
 start();
