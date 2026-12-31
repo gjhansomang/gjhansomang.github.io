@@ -63,7 +63,6 @@ nav a:hover { border-color: var(--peach); }
 .dot { width: 3rem; height: 1.9rem; display: grid; align-items: center; padding: 0 .4rem; }
 .dot::before { content: ""; height: 3px; background: #ffffff73; }
 .dot[aria-current="true"]::before { background: var(--peach); }
-.controls .play { padding: 0 .7rem; }
 
 /* 바로가기 */
 .quick { position: relative; margin-top: -8.5rem; padding: 0 var(--edge); background: #160d45e0; display: grid; grid-template-columns: 2.1fr repeat(6, 1fr); }
