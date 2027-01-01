@@ -205,6 +205,14 @@ function saveBar() {
   return bar;
 }
 
+// 종이 통독표: content/tongdok.json으로 만든 PDF입니다. (tools/tongdok-pdf.mjs)
+function printBox() {
+  const open = link(`files/tongdok-${year}.pdf`, "main-button done", "통독표 인쇄하기");
+  open.target = "_blank";
+  open.rel = "noopener";
+  return el("div", "print", open, el("p", "soft", "1월부터 12월까지 A4 6장입니다. 열린 화면에서 인쇄를 누르시면 한꺼번에 나옵니다."));
+}
+
 let shownDay = "";
 function showToday() {
   shownDay = today();
@@ -217,7 +225,7 @@ function showToday() {
   } else {
     nodes.push(el("p", "lead", `${year}년 통독표입니다. 남은 말씀이 있으면 이어서 읽고 체크하셔도 됩니다.`), ...progress());
   }
-  nodes.push(...monthList(day ? monthOf(shownDay) : shownDay < days[0].date ? 1 : 12), saveBar());
+  nodes.push(printBox(), ...monthList(day ? monthOf(shownDay) : shownDay < days[0].date ? 1 : 12), saveBar());
   view.replaceChildren(...nodes);
 }
 
@@ -315,7 +323,7 @@ function showMine(message = "") {
   actions.append(button("text-button", "보관한 파일 불러오기", () => file.click()), file);
   view.replaceChildren(
     heading("나의 통독"), ...progress(),
-    el("h2", "", "달마다 보기"), el("div", "chapters months", ...months),
+    el("h2", "", "달마다 보기"), el("div", "chapters months", ...months), printBox(),
     el("div", "keep", el("h2", "", "체크한 것 보관하기"), el("p", "", "핸드폰을 바꾸거나 인터넷 기록을 지우면 체크하신 것이 사라집니다. 가끔 파일로 보관해 두시면 다시 불러올 수 있습니다."), actions, status),
   );
 }
