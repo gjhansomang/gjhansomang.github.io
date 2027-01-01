@@ -1,8 +1,10 @@
 /* 성경 통독 화면. 나머지 모양은 pilsa.css를 같이 씁니다. */
 .today { display: block; }
 .today .actions { margin-top: 1rem; }
-.today .done { background: #fff; color: var(--violet); box-shadow: inset 0 0 0 2px var(--violet); }
+.main-button.done { background: #fff; color: var(--violet); box-shadow: inset 0 0 0 2px var(--violet); }
 .pilsa h3 { margin: 1.6rem 0 0; padding: .5rem .8rem; background: #f3f1fa; font-size: 1rem; }
+.print { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 1.5rem; }
+.print p { flex: 1 1 16rem; }
 .plan { border-top: 2px solid var(--ink); }
 .plan li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
 .plan label { flex: 1; min-width: 0; display: grid; grid-template-columns: 1.7rem 10.5rem 1fr; align-items: center; gap: .2rem .9rem; padding: .9rem .8rem; cursor: pointer; }
